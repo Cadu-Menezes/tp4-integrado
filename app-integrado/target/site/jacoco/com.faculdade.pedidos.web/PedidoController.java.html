@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PedidoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TP4 App Integrado</a> &gt; <a href="index.source.html" class="el_package">com.faculdade.pedidos.web</a> &gt; <span class="el_source">PedidoController.java</span></div><h1>PedidoController.java</h1><pre class="source lang-java linenums">package com.faculdade.pedidos.web;
+
+import com.faculdade.pedidos.model.Pedido;
+import com.faculdade.pedidos.service.PedidoService;
+import io.javalin.http.Context;
+import io.javalin.http.HttpStatus;
+
+import java.util.List;
+
+public final class PedidoController {
+
+    private final PedidoService pedidoService;
+
+<span class="fc" id="L14">    public PedidoController(PedidoService pedidoService) {</span>
+<span class="fc" id="L15">        this.pedidoService = pedidoService;</span>
+<span class="fc" id="L16">    }</span>
+
+    public void listar(Context ctx) {
+<span class="fc" id="L19">        List&lt;Pedido&gt; pedidos = pedidoService.listarTodos();</span>
+<span class="fc" id="L20">        ctx.json(pedidos.stream().map(PedidoDto::fromModel).toList());</span>
+<span class="fc" id="L21">    }</span>
+
+    public void criar(Context ctx) {
+<span class="fc" id="L24">        PedidoRequest request = ctx.bodyAsClass(PedidoRequest.class);</span>
+<span class="fc" id="L25">        Pedido pedido = pedidoService.criar(request.nomeCliente(), request.observacao(), request.status());</span>
+<span class="fc" id="L26">        ctx.status(HttpStatus.CREATED);</span>
+<span class="fc" id="L27">        ctx.json(PedidoDto.fromModel(pedido));</span>
+<span class="fc" id="L28">    }</span>
+
+    public void atualizar(Context ctx) {
+<span class="fc" id="L31">        String id = ctx.pathParam(&quot;id&quot;);</span>
+<span class="fc" id="L32">        PedidoRequest request = ctx.bodyAsClass(PedidoRequest.class);</span>
+<span class="fc" id="L33">        Pedido pedido = pedidoService.atualizar(id, request.nomeCliente(), request.observacao(), request.status());</span>
+<span class="fc" id="L34">        ctx.json(PedidoDto.fromModel(pedido));</span>
+<span class="fc" id="L35">    }</span>
+
+    public void excluir(Context ctx) {
+<span class="fc" id="L38">        String id = ctx.pathParam(&quot;id&quot;);</span>
+<span class="fc" id="L39">        pedidoService.excluir(id);</span>
+<span class="fc" id="L40">        ctx.status(HttpStatus.NO_CONTENT);</span>
+<span class="fc" id="L41">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
